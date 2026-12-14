@@ -67,6 +67,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/financiar-tatuaje`,
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
     // Páginas del rediseño (2026-10-28)
     ...['/tatuajes', '/artistas', '/precios', '/ofertas', '/piercing-madrid'].map((path) => ({
       url: `${SITE_URL}${path}`,

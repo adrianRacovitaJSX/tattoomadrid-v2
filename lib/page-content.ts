@@ -11,6 +11,7 @@ import { ARTISTS, artistIsReady } from './artists';
 import { PIECES, piecesByArtist, piecesByStyle } from './portfolio';
 import { PROMOS } from './promos';
 import { CONTACT_FAQS, HOME_FAQS } from './faqs';
+import { FINANCING_FAQS, FINANCING_FEE_LABEL, FINANCING_PROVIDER, FINANCING_STEPS } from './financing';
 
 export type PageContent = {
   slug: string;
@@ -150,6 +151,28 @@ const PIERCING_MD = `# Piercing en Madrid
 
 ${nap}`;
 
+const FINANCIAR_MD = `# Financia tu tatuaje en Madrid
+
+> En Saints & Sinners puedes pagar tu tatuaje en 3 o 4 cuotas mensuales con ${FINANCING_PROVIDER}. Pagas la primera cuota, vienes a tatuarte y el resto lo pagas mes a mes. El único extra es un cargo de ${FINANCING_FEE_LABEL} incluido en la primera cuota. No hace falta señal.
+
+## Cómo funciona
+
+${FINANCING_STEPS.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
+
+## Condiciones
+
+- Cuotas: 3 o 4, mensuales, a elegir.
+- Cargo: ${FINANCING_FEE_LABEL}, una sola vez, en la primera cuota.
+- Resto de cuotas: el precio dividido entre 3 o 4, sin extras.
+- Señal: no hace falta; la primera cuota reserva la sesión.
+- Antes de aceptar, ${FINANCING_PROVIDER} muestra la fecha y el importe de cada cuota.
+
+## Preguntas frecuentes
+
+${faqMd([...FINANCING_FAQS])}
+
+${nap}`;
+
 const SERVICIOS_MD = `# Servicios de Saints & Sinners en Madrid
 
 > Tatuaje, piercing, micropigmentación y eliminación láser en el mismo estudio, con presupuesto antes de empezar.
@@ -193,6 +216,7 @@ export const PAGES: PageContent[] = [
   { slug: 'precios', title: 'Precios de tatuajes en Madrid', description: 'Precios orientativos, señal y ofertas.', body: PRECIOS_MD },
   { slug: 'ofertas', title: 'Ofertas de tatuajes en Madrid', description: 'Ofertas con precio cerrado.', body: OFERTAS_MD },
   { slug: 'piercing-madrid', title: 'Piercing en Madrid', description: 'Piercing desde 30 € en Ciudad Lineal.', body: PIERCING_MD },
+  { slug: 'financiar-tatuaje', title: 'Financiar un tatuaje en Madrid', description: 'Paga tu tatuaje en 3 o 4 cuotas con Scalapay, sin señal.', body: FINANCIAR_MD },
   { slug: 'servicios', title: 'Servicios del estudio', description: 'Tatuaje, piercing, micropigmentación y láser.', body: SERVICIOS_MD },
   { slug: 'reservar', title: 'Pedir cita', description: 'WhatsApp, formulario, señal y pagos.', body: RESERVAR_MD },
 ];

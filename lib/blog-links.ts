@@ -6,6 +6,7 @@
 type CommercialLink = { href: string; label: string };
 
 const RULES: { test: RegExp; link: CommercialLink }[] = [
+  { test: /financ|plazos|cuotas/, link: { href: '/financiar-tatuaje', label: 'Financiar un tatuaje en Madrid' } },
   { test: /precio|cuesta|barato/, link: { href: '/precios', label: 'Precios de tatuajes en Madrid' } },
   { test: /tatuadores|elegir/, link: { href: '/artistas', label: 'Tatuadores en Madrid' } },
   { test: /realis/, link: { href: '/tatuajes/realismo', label: 'Tatuajes realistas en Madrid' } },

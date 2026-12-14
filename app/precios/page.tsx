@@ -40,6 +40,11 @@ const PRICE_FAQS = [
     answer: `Sí, para reservar fecha pedimos una señal de ${DEPOSIT} que se descuenta del precio final.`,
   },
   {
+    question: '¿Se puede pagar un tatuaje a plazos?',
+    answer:
+      'Sí. Puedes financiar tu tatuaje en 3 o 4 cuotas mensuales con Scalapay: pagas la primera (con un cargo de 8–10 €), vienes a tatuarte y el resto lo pagas mes a mes, sin señal aparte.',
+  },
+  {
     question: '¿El presupuesto es cerrado?',
     answer:
       'Sí. Antes de empezar te damos un precio cerrado o por sesión, según el proyecto. Sin sorpresas el día de la cita.',

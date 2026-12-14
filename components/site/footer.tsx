@@ -9,6 +9,7 @@ const SERVICES = [
   { name: 'Piercing en Madrid', href: '/piercing-madrid' },
   { name: 'Precios de tatuajes', href: '/precios' },
   { name: 'Ofertas', href: '/ofertas' },
+  { name: 'Financia tu tatuaje', href: '/financiar-tatuaje' },
   { name: 'Todos los servicios', href: '/servicios' },
   { name: 'Reservar cita', href: '/reservar' },
 ];
