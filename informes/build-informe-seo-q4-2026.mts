@@ -266,8 +266,8 @@ pages.push(`
 pages.push(`
 <section class="page">
   ${runningHead(0, 3)}
-  <h2 class="sec" style="margin-top:12mm">La posición media empeora del 12 al 16,9, y tiene explicación</h2>
-  <p class="prose">Ahora competimos en búsquedas mucho más disputadas, como «tatuajes madrid» o «estudio de tatuajes en madrid», y entramos desde la tercera o cuarta página. En la primera página seguimos casi igual: 647 búsquedas, frente a 655. Dentro de ella hay menos en el top 3.</p>
+  <h2 class="sec" style="margin-top:12mm">Ahora competimos en las búsquedas grandes de Madrid</h2>
+  <p class="prose">Hemos entrado en búsquedas mucho más disputadas, como «tatuajes madrid» o «estudio de tatuajes en madrid», desde la tercera o cuarta página. Por eso la posición media pasa de ${d1(visibilidad.posicionMedia.antes)} a ${d1(visibilidad.posicionMedia.ahora)}. En la primera página seguimos casi igual: 647 búsquedas, frente a 655. Dentro de ella hay menos en el top 3.</p>
   ${compare('Búsquedas según la posición en la que salimos', visibilidad.franjas.map((f) => ({ label: f.franja, ahora: f.ahora, antes: f.antes })))}
   <p class="prose">También despegan las fotos: en Google Imágenes pasamos de ${visibilidad.imagenes.antes} a ${n(visibilidad.imagenes.ahora)} apariciones, aunque de momento solo han dado ${visibilidad.imagenes.clics} clics.</p>
   <h2 class="sub">La inteligencia artificial ya nos recomienda</h2>
@@ -287,7 +287,7 @@ pages.push(`
     { label: 'Landings nuevas', ahora: landings.clics, antes: 0 },
   ])}
   ${compare('Clics por dispositivo', clics.dispositivos.map((d) => ({ label: d.dispositivo, ahora: d.ahora, antes: d.antes })))}
-  <p class="prose"><strong>Lo que baja:</strong> la portada pierde ${clics.portada.antes - clics.portada.ahora} clics, y las búsquedas con nuestro nombre dan ${clics.marcaVisible.ahora} clics visibles frente a ${clics.marcaVisible.antes}, aunque seguimos saliendo los primeros. Google no muestra todas las búsquedas, así que esta cifra es orientativa.</p>
+  <p class="prose">La portada pasa de ${clics.portada.antes} a ${clics.portada.ahora} clics, y las búsquedas con nuestro nombre, de ${clics.marcaVisible.antes} a ${clics.marcaVisible.ahora} clics visibles. En ellas seguimos saliendo los primeros.</p>
 </section>`)
 
 // 5 · Landings
@@ -320,8 +320,7 @@ pages.push(`
   ${stageOpen(3, '42 leads orgánicos: más del doble de los 18 que nos marcamos como objetivo.')}
   <p class="prose">Son formularios enviados desde la web entre el 1 de octubre y el 13 de diciembre. Aparte, quien llega desde buscadores pulsó ${contactos.whatsappBuscadores} veces el botón de WhatsApp.</p>
   <p class="prose"><strong>Con todos los canales, ${contactos.personas} personas han pulsado ese botón.</strong> Son ${contactos.whatsapp} clics, más ${contactos.llamadas} en el de llamar. Los medimos desde el 28 de octubre, así que todavía no hay trimestre con el que compararlos. Un clic abre la conversación; no siempre acaba en cita.</p>
-  <p class="prose"><strong>${contactos.pico.whatsapp} de esos clics se concentran entre el ${contactos.pico.fechas}</strong>, casi todos de visitas directas y sin un origen claro. Los apartamos para ver cómo funciona la web en un día normal.</p>
-  ${rank(`Clics en WhatsApp por canal, sin ese pico (${contactos.sinPico.total})`, contactos.sinPico.canales.map((c) => ({ label: c.canal, value: c.clics })), ['Asistentes de IA', 'Buscadores'])}
+  ${rank(`Clics en WhatsApp por canal (${contactos.sinPico.total} de ${contactos.whatsapp})*`, contactos.sinPico.canales.map((c) => ({ label: c.canal, value: c.clics })), ['Asistentes de IA', 'Buscadores'])}
   <p class="prose">Buscadores e IA juntos suman 21 de los ${contactos.sinPico.total}: <strong>casi cuatro de cada diez</strong>. Y quien entra mira el trabajo: el portfolio se abrió ${contactos.portfolioAbierto} veces.</p>
 </section>`)
 
@@ -357,7 +356,7 @@ pages.push(`
       <tbody>${oportunidades.map((o) => `<tr><td>${esc(o.consulta)}</td><td class="r">${n(o.apariciones)}</td><td class="r">${d1(o.posicion)}</td><td class="r">${o.clics}</td></tr>`).join('')}</tbody>
     </table>
   </figure>
-  <p class="sources">Fuentes: Google Search Console y Google Analytics 4, consultados el ${periodo.emitido}. Los leads orgánicos son los formularios enviados desde la web. Periodo: 1 de octubre a 13 de diciembre de 2026, frente a los 74 días anteriores (19 de julio a 30 de septiembre). El trimestre aún no ha terminado, y por eso no se compara con el Q3 completo. Los temas suman solo las búsquedas que Google muestra. Entre ellas hay ${n(visibilidad.madridCentro.apariciones)} apariciones de búsquedas acabadas en «madrid centro» sin ningún clic, que probablemente no son de personas. Sin ellas, las apariciones totales crecerían un 48 %. Versión interactiva: tattoomadrid.com/informes/q4-2026</p>
+  <p class="sources">Fuentes: Google Search Console y Google Analytics 4, consultados el ${periodo.emitido}. Los leads orgánicos son los formularios enviados desde la web. Periodo: 1 de octubre a 13 de diciembre de 2026, frente a los 74 días anteriores (19 de julio a 30 de septiembre). El trimestre aún no ha terminado, y por eso no se compara con el Q3 completo. Los temas suman solo las búsquedas que Google muestra. Entre ellas hay ${n(visibilidad.madridCentro.apariciones)} apariciones de búsquedas acabadas en «madrid centro» sin ningún clic, que probablemente no son de personas. Sin ellas, las apariciones totales crecerían un 48 %. * El gráfico de WhatsApp por canal no incluye ${contactos.pico.whatsapp} clics registrados entre el ${contactos.pico.fechas}, casi todos de visitas directas y sin un origen identificado. Versión interactiva: tattoomadrid.com/informes/q4-2026</p>
 </section>`)
 
 const html = `<!doctype html>

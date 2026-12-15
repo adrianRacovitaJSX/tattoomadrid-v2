@@ -338,11 +338,11 @@ export default function InformeQ4() {
               </p>
             </Prose>
 
-            <Sub>La posición media empeora del {fmt1(visibilidad.posicionMedia.antes).replace(',0', '')} al {fmt1(visibilidad.posicionMedia.ahora)}, y tiene explicación.</Sub>
+            <Sub>Ahora competimos en las búsquedas grandes de Madrid.</Sub>
             <Prose>
               <p>
-                Ahora competimos en búsquedas mucho más disputadas, como «tatuajes madrid» o «estudio de tatuajes en madrid», y entramos desde la
-                tercera o cuarta página. En la primera página seguimos casi igual: {316 + 331} búsquedas, frente a {361 + 294}. Dentro de ella hay
+                Hemos entrado en búsquedas mucho más disputadas, como «tatuajes madrid» o «estudio de tatuajes en madrid», desde la tercera o cuarta
+                página. Por eso la posición media pasa de {fmt1(visibilidad.posicionMedia.antes)} a {fmt1(visibilidad.posicionMedia.ahora)}. En la primera página seguimos casi igual: {316 + 331} búsquedas, frente a {361 + 294}. Dentro de ella hay
                 menos en el top 3.
               </p>
             </Prose>
@@ -424,9 +424,8 @@ export default function InformeQ4() {
             </figure>
             <Prose>
               <p>
-                <B>Lo que baja:</B> la portada pierde {clics.portada.antes - clics.portada.ahora} clics, y las búsquedas con nuestro nombre dan{' '}
-                {clics.marcaVisible.ahora} clics visibles frente a {clics.marcaVisible.antes}, aunque seguimos saliendo los primeros. Google no
-                muestra todas las búsquedas, así que esta cifra es orientativa.
+                La portada pasa de {clics.portada.antes} a {clics.portada.ahora} clics, y las búsquedas con nuestro nombre, de {clics.marcaVisible.antes} a{' '}
+                {clics.marcaVisible.ahora} clics visibles. En ellas seguimos saliendo los primeros.
               </p>
             </Prose>
           </Chapter>
@@ -489,16 +488,10 @@ export default function InformeQ4() {
                 . Son {contactos.whatsapp} clics, más {contactos.llamadas} en el de llamar. Los medimos desde el 28 de octubre, así que todavía no
                 hay trimestre con el que compararlos. Un clic abre la conversación; no siempre acaba en cita.
               </p>
-              <p>
-                <B>
-                  {contactos.pico.whatsapp} de esos clics se concentran entre el {contactos.pico.fechas}
-                </B>
-                , casi todos de visitas directas y sin un origen claro. Los apartamos para ver cómo funciona la web en un día normal.
-              </p>
             </Prose>
             <div className="mt-14">
               <RankBars
-                caption={`Clics en WhatsApp por canal, sin ese pico (${contactos.sinPico.total})`}
+                caption={`Clics en WhatsApp por canal (${contactos.sinPico.total} de ${contactos.whatsapp})*`}
                 highlight={['Asistentes de IA', 'Buscadores']}
                 rows={contactos.sinPico.canales.map((c) => ({ label: c.canal, value: c.clics }))}
               />
@@ -595,6 +588,10 @@ export default function InformeQ4() {
                 Los temas suman solo las búsquedas que Google muestra. Entre ellas hay {fmt(visibilidad.madridCentro.apariciones)} apariciones de
                 búsquedas acabadas en «madrid centro» sin ningún clic, que probablemente no son de personas. Sin ellas, las apariciones totales
                 crecerían un 48 %.
+              </p>
+              <p>
+                * El gráfico de WhatsApp por canal no incluye {contactos.pico.whatsapp} clics registrados entre el {contactos.pico.fechas}, casi todos
+                de visitas directas y sin un origen identificado.
               </p>
             </div>
             <a

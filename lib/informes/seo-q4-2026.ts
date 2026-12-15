@@ -204,7 +204,7 @@ export const plan = [
   },
   {
     titulo: 'Marcar los contactos como conversiones',
-    porque: 'Analytics ya registra WhatsApp, llamadas y formularios, pero ninguno está marcado como evento clave.',
-    accion: 'Activarlos como eventos clave y revisar de dónde salió el pico del 17 al 20 de noviembre.',
+    porque: 'Así veremos en Analytics qué canal trae cada contacto.',
+    accion: 'Activar WhatsApp, llamadas y formularios como eventos clave.',
   },
 ]
