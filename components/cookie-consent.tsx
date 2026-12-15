@@ -57,7 +57,8 @@ const CookieConsentBanner = () => {
   const hideOnLanding =
     pathname === '/landing' ||
     pathname.startsWith('/landing/') ||
-    pathname.startsWith('/automations');
+    pathname.startsWith('/automations') ||
+    pathname.startsWith('/informes');
 
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);

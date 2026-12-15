@@ -15,9 +15,10 @@ export default function SiteFrame({
   const isPanel = pathname?.startsWith('/panel');
   const isLanding = pathname?.startsWith('/landing');
   const isAutomations = pathname?.startsWith('/automations');
+  const isInforme = pathname?.startsWith('/informes');
 
-  if (isAdmin || isPanel || isLanding || isAutomations) {
-    // Studio embebido, panel de clientes, panel técnico y landings de captación:
+  if (isAdmin || isPanel || isLanding || isAutomations || isInforme) {
+    // Studio embebido, panel de clientes, panel técnico, informes y landings:
     // pantalla completa, sin cabecera ni pie.
     return <>{children}</>;
   }

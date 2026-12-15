@@ -1,0 +1,52 @@
+/* Tokens de los informes de cliente (/informes/*). Tinta y dorado de
+   Saints & Sinners: el dorado marca solo el periodo actual y lo activo. */
+.informe-root {
+  --bg: #0b0b0c;
+  --surface: #151517;
+  --surface-2: #1c1c1f;
+  --line: rgb(244 241 236 / 0.11);
+  --line-strong: rgb(244 241 236 / 0.26);
+  --ink: #f4f1ec;
+  --ink-2: #cbc5bc;
+  --muted: #a39e96;
+  --gold: #c9a063;
+  --gold-dim: #7d6540;
+  --gold-text: #d9b47c;
+  --prev: #55524d;
+  --up: #7cc79a;
+  --down: #ee9182;
+
+  color-scheme: dark;
+}
+
+.informe-root :focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+html:has(.informe-root) {
+  background: #0b0b0c;
+  scrollbar-color: #3a3833 #0b0b0c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.informe-root) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Las barras crecen desde su base cuando la figura entra en pantalla */
+.informe-bar {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .informe-figure[data-visible='false'] .informe-bar {
+    transform: scaleX(0);
+  }
+  .informe-figure[data-visible='true'] .informe-bar {
+    transform: scaleX(1);
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+}

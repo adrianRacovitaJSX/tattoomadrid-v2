@@ -51,6 +51,13 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
+      // Informes de cliente: accesibles por enlace, fuera de buscadores (PDF incluido).
+      {
+        source: "/informes/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
   },
   async redirects() {
