@@ -3,6 +3,7 @@ import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { ARTISTS } from '@/lib/artists';
 import { PIECES } from '@/lib/portfolio';
 import { Breadcrumbs, Container, CtaBand, Section, SectionHeader } from '@/components/site/blocks';
+import { FinancingNote } from '@/components/site/financing-banner';
 import PortfolioGrid from '@/components/site/portfolio-grid';
 import { StyleCards } from '@/components/site/sections';
 
@@ -59,6 +60,7 @@ export default function TatuajesPage() {
       <Section labelledBy="estilos-title" className="mt-12 border-t border-line">
         <SectionHeader id="estilos-title" eyebrow="Por estilo" title="Explora cada estilo" />
         <StyleCards />
+        <FinancingNote placement="tatuajes" className="mt-12" />
       </Section>
 
       <CtaBand placement="tatuajes-final" message="Hola, he visto vuestros trabajos y quiero pedir presupuesto." />

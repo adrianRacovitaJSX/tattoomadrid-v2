@@ -3,6 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 import { servicesCatalogSchema } from '@/lib/schema';
 import { DEPOSIT, SERVICE_PRICES } from '@/lib/services';
 import { Breadcrumbs, Container, CtaBand, FaqList, Section, SectionHeader } from '@/components/site/blocks';
+import { FinancingBanner } from '@/components/site/financing-banner';
 import PriceTable from '@/components/site/price-table';
 import { OffersGrid } from '@/components/site/sections';
 
@@ -84,6 +85,10 @@ export default function PreciosPage() {
         </h2>
         <PriceTable />
       </Section>
+
+      <div className="border-t border-line">
+        <FinancingBanner placement="precios" />
+      </div>
 
       <Section labelledBy="factores-title" className="border-t border-line">
         <SectionHeader id="factores-title" eyebrow="Presupuesto" title="Qué influye en el precio" />

@@ -10,6 +10,7 @@ import { piecesByArtist } from '@/lib/portfolio';
 import { STYLES } from '@/lib/styles';
 import { Breadcrumbs, Container, CtaBand, Section, SectionHeader } from '@/components/site/blocks';
 import { WhatsAppLink } from '@/components/site/cta-link';
+import { FinancingNote } from '@/components/site/financing-banner';
 import PortfolioGrid from '@/components/site/portfolio-grid';
 import ArtistCard from '@/components/site/artist-card';
 
@@ -138,6 +139,10 @@ export default async function ArtistPage({ params }: Props) {
         </Section>
       )}
 
+      <Container className="pb-20 lg:pb-28">
+        <FinancingNote placement={`artista-${artist.slug}`} />
+      </Container>
+
       <CtaBand
         placement={`artista-${artist.slug}-final`}
         title={`Reserva con ${artist.name}`}
@@ -146,7 +151,7 @@ export default async function ArtistPage({ params }: Props) {
       />
 
       <Section labelledBy="otros-title">
-        <SectionHeader id="otros-title" eyebrow="El equipo" title="Otros artistas" />
+        <SectionHeader id="otros-title" eyebrow="El equipo" title="También en el estudio" />
         <ul className="grid gap-4 sm:grid-cols-2">
           {others.map((a) => (
             <li key={a.slug}>

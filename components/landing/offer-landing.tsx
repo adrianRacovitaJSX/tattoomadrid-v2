@@ -34,6 +34,8 @@ export type OfferLandingConfig = {
   subtitle: string;
   price: string;
   priceNote: string;
+  /** Línea de pago a plazos bajo el precio (solo ofertas que se pueden financiar) */
+  financingNote?: string;
   availability: string;
   ctaLabel: string;
   heroImage: string;
@@ -207,6 +209,9 @@ function Hero({ c }: { c: OfferLandingConfig }) {
             <span className={`text-sm sm:text-base text-[#be8f52] tracking-wide ${SANS} font-medium`}>
               {c.priceNote}
             </span>
+            {c.financingNote && (
+              <span className={`mt-2 max-w-sm text-sm sm:text-base text-zinc-200 ${SANS}`}>{c.financingNote}</span>
+            )}
           </div>
 
           <p className={`mt-6 text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed ${SANS} font-light`}>

@@ -6,12 +6,13 @@ import { ARTISTS, artistCover, artistIsReady } from '@/lib/artists';
 import { piecesByArtist } from '@/lib/portfolio';
 import { STYLES } from '@/lib/styles';
 import { Breadcrumbs, Container, CtaBand } from '@/components/site/blocks';
+import { FinancingNote } from '@/components/site/financing-banner';
 import { WhatsAppLink } from '@/components/site/cta-link';
 
 export const metadata = buildMetadata({
   title: 'Tatuadores en Madrid: Nuestros Artistas',
   description:
-    'Conoce a los tatuadores de Saints & Sinners en Madrid: Gamboa, Mauri y Grietaz. Mira el portfolio de cada artista y reserva con quien encaje con tu idea.',
+    'Conoce a los tatuadores de Saints & Sinners en Madrid: Gamboa y Mauri. Mira el portfolio de cada artista y reserva con quien encaje con tu idea.',
   path: '/artistas',
   mdSlug: 'artistas',
   ogTitle: 'Los artistas de Saints & Sinners',
@@ -101,6 +102,10 @@ export default function ArtistasPage() {
           );
         })}
       </ol>
+
+      <Container className="py-16 lg:py-20">
+        <FinancingNote placement="artistas" />
+      </Container>
 
       <CtaBand
         placement="artistas-final"

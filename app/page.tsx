@@ -10,6 +10,7 @@ import { HOME_FAQS } from '@/lib/faqs';
 import { Container, CtaBand, FaqList, Section, SectionHeader } from '@/components/site/blocks';
 import { WhatsAppLink } from '@/components/site/cta-link';
 import { buttonClasses } from '@/components/site/button-classes';
+import { FinancingBanner } from '@/components/site/financing-banner';
 import PortfolioGrid from '@/components/site/portfolio-grid';
 import ArtistCard from '@/components/site/artist-card';
 import {
@@ -123,8 +124,10 @@ export default function Home() {
         </Container>
       </section>
 
+      <FinancingBanner placement="home" />
+
       {/* 4 · Estilos: enlazan a sus páginas SEO */}
-      <Section labelledBy="estilos-title">
+      <Section labelledBy="estilos-title" className="border-t border-line">
         <SectionHeader
           id="estilos-title"
           eyebrow="Estilos"
@@ -148,7 +151,7 @@ export default function Home() {
               </Link>
             }
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {ARTISTS.map((a, i) => (
               <li key={a.slug}>
                 <ArtistCard artist={a} index={i} />

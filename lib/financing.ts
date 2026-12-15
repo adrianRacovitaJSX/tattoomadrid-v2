@@ -18,6 +18,15 @@ export const FINANCING_FEE_LABEL = `${FINANCING_FEE.min}–${FINANCING_FEE.max} 
 
 export const FINANCING_WHATSAPP_MESSAGE = 'Hola, quiero financiar un tatuaje con Scalapay.';
 
+/** Media manga en oferta (lib/promos.ts) en 4 cuotas: 850 / 4 = 212,50 €. */
+export const FINANCING_EXAMPLE = { item: 'media manga en oferta', total: '850 €', installment: '212,50 €' } as const;
+
+/** Pregunta común para las FAQ del resto de páginas. */
+export const FINANCING_SHORT_FAQ = {
+  question: '¿Puedo pagar el tatuaje a plazos?',
+  answer: `Sí. Puedes pagarlo en 3 o 4 cuotas mensuales con ${FINANCING_PROVIDER}. Pagas la primera, con un cargo único de ${FINANCING_FEE_LABEL}, vienes a tatuarte y el resto lo pagas mes a mes. En ese caso no hace falta señal.`,
+};
+
 export const FINANCING_STEPS = [
   {
     title: 'Pide tu presupuesto',

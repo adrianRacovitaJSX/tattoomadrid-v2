@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BUSINESS } from '@/lib/seo';
 import { HOURS_LINES } from '@/lib/contact';
 import { BookingLink, WhatsAppLink } from './cta-link';
+import FinancingLink from './financing-link';
 
 export const NAV_LINKS = [
   { name: 'Trabajos', href: '/tatuajes' },
@@ -18,7 +19,7 @@ export const NAV_LINKS = [
   { name: 'Ofertas', href: '/ofertas' },
 ];
 
-export default function Header() {
+export default function Header({ financingBar = false }: { financingBar?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -44,20 +45,38 @@ export default function Header() {
 
   const isActive = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
+  // La franja solo se ve arriba del todo; al bajar, la cabecera sube y la esconde.
+  const barHidden = scrolled || open;
+
   return (
     <>
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,transform] duration-300 ease-out motion-reduce:transition-none',
+        financingBar && barHidden && '-translate-y-10',
         open ? 'border-b border-line bg-ink' : scrolled ? 'border-b border-line bg-ink/90 backdrop-blur-md' : 'bg-transparent'
       )}
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-12 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
       >
         Saltar al contenido
       </a>
+      {financingBar && (
+        <div inert={barHidden} className="h-10 bg-gold text-ink">
+          <FinancingLink
+            placement="franja-superior"
+            className="group mx-auto flex h-full max-w-7xl items-center justify-center gap-2 px-4 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+          >
+            <span>
+              Financia tu tatuaje en 3 o 4 cuotas
+              <span className="hidden sm:inline"> con Scalapay, sin señal</span>
+            </span>
+            <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </FinancingLink>
+        </div>
+      )}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Saints & Sinners Tattoo Madrid, inicio">
           <Image
@@ -120,7 +139,7 @@ export default function Header() {
  * cabecera crea un bloque contenedor y descolocaría un panel `fixed` dentro.
  */
 function MobileMenu({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) {
-  const links = [{ name: 'Inicio', href: '/' }, ...NAV_LINKS];
+  const links = [{ name: 'Inicio', href: '/' }, ...NAV_LINKS, { name: 'Financiación', href: '/financiar-tatuaje' }];
   return (
     <div
       id="menu-movil"

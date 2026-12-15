@@ -9,6 +9,7 @@ export type ConversionEvent =
   | 'portfolio_filter'
   | 'portfolio_open'
   | 'booking_cta_click'
+  | 'financing_click'
   | 'generate_lead';
 
 export function track(event: ConversionEvent, params: Record<string, string> = {}) {

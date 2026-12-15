@@ -23,10 +23,13 @@ export default function SiteFrame({
     return <>{children}</>;
   }
 
+  // En su propia landing la franja de financiación sobra.
+  const showFinancing = pathname !== '/financiar-tatuaje';
+
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
-      <main id="contenido" className="flex-grow">
+      <Header financingBar={showFinancing} />
+      <main id="contenido" className={showFinancing ? 'flex-grow pt-10' : 'flex-grow'}>
         {children}
       </main>
       <Footer />

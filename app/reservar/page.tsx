@@ -6,6 +6,7 @@ import { reserveActionSchema } from "@/lib/schema";
 import { CONTACT_FAQS } from "@/lib/faqs";
 import { ADDRESS_LINE, HOURS_LINES, MAPS_URL, TEL_HREF } from "@/lib/contact";
 import { Breadcrumbs, Container, FaqList, Section, SectionHeader } from "@/components/site/blocks";
+import { FinancingNote } from "@/components/site/financing-banner";
 import { WhatsAppLink } from "@/components/site/cta-link";
 
 export const metadata = buildMetadata({
@@ -94,6 +95,10 @@ export default function ReservarPage() {
           </div>
         </Container>
       </section>
+
+      <Container className="mt-16">
+        <FinancingNote placement="reservar" />
+      </Container>
 
       <Section labelledBy="faq-title" className="mt-12 border-t border-line">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">

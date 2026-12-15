@@ -2,6 +2,7 @@ import JsonLd from '@/components/json-ld';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { PROMOS } from '@/lib/promos';
 import { Breadcrumbs, Container, CtaBand, Section } from '@/components/site/blocks';
+import { FinancingBanner } from '@/components/site/financing-banner';
 import { OffersGrid } from '@/components/site/sections';
 
 export const metadata = buildMetadata({
@@ -57,6 +58,10 @@ export default function OfertasPage() {
         <OffersGrid headingLevel="h2" />
         <p className="mt-6 text-sm text-ash">Plazas limitadas cada semana. Consulta disponibilidad por WhatsApp.</p>
       </Section>
+
+      <div className="border-t border-line">
+        <FinancingBanner placement="ofertas" />
+      </div>
 
       <CtaBand placement="ofertas-final" title="¿Quieres una de las ofertas?" message="Hola, quiero información sobre las ofertas de tatuajes." />
     </>

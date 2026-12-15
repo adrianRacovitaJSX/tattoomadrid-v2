@@ -71,6 +71,8 @@ ${faqMd(HOME_FAQS)}
 
 ${nap}`;
 
+const financingLine = `También se puede pagar en 3 o 4 cuotas mensuales con ${FINANCING_PROVIDER}, sin señal y con un cargo único de ${FINANCING_FEE_LABEL} en la primera cuota: ${url('/financiar-tatuaje')}`;
+
 const TATUAJES_MD = `# Tatuajes en Madrid: trabajos reales de Saints & Sinners
 
 > Galería de ${PIECES.length} tatuajes hechos en el estudio, en ${STYLES.map((s) => s.name.toLowerCase()).join(', ')}.
@@ -120,7 +122,7 @@ ${piecesByArtist(a.slug).map((p) => `- ${p.title} (${p.placement}): ${p.alt}.`).
 
 const PRECIOS_MD = `# ¿Cuánto cuesta un tatuaje en Madrid?
 
-> En Saints & Sinners los tatuajes empiezan en 70 € con el diseño incluido. El precio final depende del tamaño, el detalle y la zona; damos presupuesto cerrado antes de empezar. Para reservar fecha se deja una señal de ${DEPOSIT} que se descuenta del total.
+> En Saints & Sinners los tatuajes empiezan en 70 € con el diseño incluido. El precio final depende del tamaño, el detalle y la zona; damos presupuesto cerrado antes de empezar. Para reservar fecha se deja una señal de ${DEPOSIT} que se descuenta del total. ${financingLine}
 
 ${pricesTable}
 
@@ -139,7 +141,9 @@ const OFERTAS_MD = `# Ofertas de tatuajes en Madrid
 
 > Ofertas con precio cerrado y diseño incluido en Saints & Sinners. Plazas limitadas cada semana.
 
-${offersMd}`;
+${offersMd}
+
+${financingLine}`;
 
 const piercing = SERVICE_PRICES.find((s) => s.id === 'piercing')!;
 const PIERCING_MD = `# Piercing en Madrid
@@ -189,7 +193,7 @@ const RESERVAR_MD = `# Pedir cita en Saints & Sinners Tattoo Madrid
 
 ## Señal y pagos
 
-Para reservar fecha se deja una señal de ${DEPOSIT} que se descuenta del precio final. Aceptamos efectivo, tarjeta y Bizum.
+Para reservar fecha se deja una señal de ${DEPOSIT} que se descuenta del precio final. Aceptamos efectivo, tarjeta y Bizum. ${financingLine}
 
 ## Preguntas frecuentes
 

@@ -9,6 +9,7 @@ import { ARTISTS } from '@/lib/artists';
 import { Breadcrumbs, Container, CtaBand, FaqList, Section, SectionHeader } from '@/components/site/blocks';
 import { WhatsAppLink } from '@/components/site/cta-link';
 import { buttonClasses } from '@/components/site/button-classes';
+import { FinancingNote } from '@/components/site/financing-banner';
 import PortfolioGrid from '@/components/site/portfolio-grid';
 import ArtistCard from '@/components/site/artist-card';
 import { ProcessSteps } from '@/components/site/sections';
@@ -129,6 +130,7 @@ export default async function EstiloPage({ params }: Props) {
       <Section labelledBy="proceso-title" className="border-t border-line">
         <SectionHeader id="proceso-title" eyebrow="Cómo funciona" title="Pedir cita es fácil" />
         <ProcessSteps />
+        <FinancingNote placement={`estilo-${style.slug}`} className="mt-10" />
       </Section>
 
       <Section labelledBy="faq-title" className="border-t border-line">

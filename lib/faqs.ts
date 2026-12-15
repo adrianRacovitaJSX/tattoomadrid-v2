@@ -1,3 +1,5 @@
+import { FINANCING_SHORT_FAQ } from './financing';
+
 export type Faq = { question: string; answer: string };
 
 export const SERVICES_FAQS: Faq[] = [
@@ -16,6 +18,7 @@ export const SERVICES_FAQS: Faq[] = [
     answer:
       'El precio varía según el tamaño, complejidad, ubicación y artista elegido. Nuestras tarifas comienzan en 70€ para piezas pequeñas. Durante la consulta te proporcionaremos un presupuesto detallado. Trabajamos tanto por sesión como por proyecto completo.',
   },
+  FINANCING_SHORT_FAQ,
   {
     question: '¿Es seguro hacerse un tatuaje o piercing?',
     answer:
@@ -49,6 +52,7 @@ export const CONTACT_FAQS: Faq[] = [
     answer:
       'Aceptamos efectivo, tarjetas de crédito/débito, transferencia bancaria y Bizum. Para el depósito inicial, preferimos transferencia bancaria o Bizum.',
   },
+  FINANCING_SHORT_FAQ,
   {
     question: '¿Necesito una consulta presencial antes del tatuaje?',
     answer:
@@ -108,8 +112,9 @@ export const HOME_FAQS: Faq[] = [
   {
     question: '¿Hay que dejar señal?',
     answer:
-      'Para reservar fecha pedimos una señal de 50 € que se descuenta del precio final del tatuaje.',
+      'Para reservar fecha pedimos una señal de 50 € que se descuenta del precio final del tatuaje. Si lo financias, no hace falta señal.',
   },
+  FINANCING_SHORT_FAQ,
   {
     question: '¿El diseño está incluido?',
     answer:

@@ -8,6 +8,7 @@ import { SERVICES_CATALOG, SERVICES_FAQS } from '@/lib/faqs';
 import { SERVICE_PRICES } from '@/lib/services';
 import { PIECES } from '@/lib/portfolio';
 import { Breadcrumbs, Container, CtaBand, FaqList, Section, SectionHeader } from '@/components/site/blocks';
+import { FinancingNote } from '@/components/site/financing-banner';
 import PriceTable from '@/components/site/price-table';
 import { TrustStrip } from '@/components/site/sections';
 
@@ -107,6 +108,7 @@ export default function ServiciosPage() {
       <Section labelledBy="precios-title">
         <SectionHeader id="precios-title" eyebrow="Precios" title="Precios orientativos" />
         <PriceTable />
+        <FinancingNote placement="servicios" className="mt-12" />
       </Section>
 
       <Section labelledBy="higiene-title" className="border-t border-line">

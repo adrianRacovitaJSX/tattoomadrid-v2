@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import OfferLanding, { type OfferLandingConfig } from "@/components/landing/offer-landing";
+import { FINANCING_EXAMPLE, FINANCING_FEE_LABEL, FINANCING_PROVIDER, FINANCING_SHORT_FAQ } from "@/lib/financing";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const TITLE = "Manga de Tatuaje por 850 € en Madrid | Saints & Sinners";
@@ -30,6 +31,7 @@ const config: OfferLandingConfig = {
     "Manga interna o externa con diseño 100 % personalizado y todas las sesiones incluidas. Lo que te decimos el primer día es lo que pagas.",
   price: "850 €",
   priceNote: "manga interna o externa · sesiones incluidas",
+  financingNote: `O en 4 cuotas de ${FINANCING_EXAMPLE.installment} con ${FINANCING_PROVIDER}. Cargo único de ${FINANCING_FEE_LABEL} en la primera.`,
   availability: "Solo 4 proyectos grandes al mes",
   ctaLabel: "Quiero mi manga por 850 €",
   heroImage: "/images/backgrounds/bg-tattoo-1.jpg",
@@ -71,6 +73,7 @@ const config: OfferLandingConfig = {
     { q: "¿Cuántas sesiones hacen falta?", a: "Normalmente entre 2 y 4 según el detalle y el estilo, espaciadas para que la piel cicatrice bien. Todas están incluidas en los 850 €." },
     { q: "¿Puedo elegir al artista?", a: "Sí. En la consulta te recomendamos quién encaja mejor con tu estilo, pero la decisión final es tuya." },
     { q: "¿Tengo que dejar señal para la consulta?", a: "No. La consulta es gratuita y sin compromiso. Solo si decides seguir adelante fijamos fechas." },
+    { q: "¿Puedo pagar la manga a plazos?", a: FINANCING_SHORT_FAQ.answer },
   ],
   whatsappText: "Hola, quiero info sobre la oferta de manga por 850 €",
 };
