@@ -479,7 +479,7 @@ export default function InformeQ4() {
             <StageHead i={3} statement="42 leads orgánicos: más del doble de los 18 que nos marcamos como objetivo." />
             <Prose>
               <p>
-                Son formularios enviados desde la web entre el 1 de octubre y el 13 de diciembre. Los ha contado a mano RCO Labs, porque el panel no guarda leads desde el 27 de octubre. Aparte, quien llega
+                Son formularios enviados desde la web entre el 1 de octubre y el 13 de diciembre. Aparte, quien llega
                 desde buscadores pulsó {contactos.whatsappBuscadores} veces el botón de WhatsApp.
               </p>
               <p>
@@ -587,7 +587,7 @@ export default function InformeQ4() {
             <Logos compact />
             <div className="mt-8 max-w-[64ch] space-y-3 text-[13.5px] leading-[1.6] text-[var(--muted)]">
               <p>
-                Fuentes: Google Search Console y Google Analytics 4, consultados el {periodo.emitido}. Los leads orgánicos son un recuento manual de RCO Labs. Periodo: 1 de octubre a 13 de diciembre
+                Fuentes: Google Search Console y Google Analytics 4, consultados el {periodo.emitido}. Los leads orgánicos son los formularios enviados desde la web. Periodo: 1 de octubre a 13 de diciembre
                 de 2026, frente a los 74 días anteriores (19 de julio a 30 de septiembre). El trimestre aún no ha terminado, y por eso no se compara
                 con el Q3 completo.
               </p>

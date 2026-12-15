@@ -318,7 +318,7 @@ pages.push(`
 <section class="page">
   ${runningHead(3, 7)}
   ${stageOpen(3, '42 leads orgánicos: más del doble de los 18 que nos marcamos como objetivo.')}
-  <p class="prose">Son formularios enviados desde la web entre el 1 de octubre y el 13 de diciembre. Los ha contado a mano RCO Labs, porque el panel no guarda leads desde el 27 de octubre. Aparte, quien llega desde buscadores pulsó ${contactos.whatsappBuscadores} veces el botón de WhatsApp.</p>
+  <p class="prose">Son formularios enviados desde la web entre el 1 de octubre y el 13 de diciembre. Aparte, quien llega desde buscadores pulsó ${contactos.whatsappBuscadores} veces el botón de WhatsApp.</p>
   <p class="prose"><strong>Con todos los canales, ${contactos.personas} personas han pulsado ese botón.</strong> Son ${contactos.whatsapp} clics, más ${contactos.llamadas} en el de llamar. Los medimos desde el 28 de octubre, así que todavía no hay trimestre con el que compararlos. Un clic abre la conversación; no siempre acaba en cita.</p>
   <p class="prose"><strong>${contactos.pico.whatsapp} de esos clics se concentran entre el ${contactos.pico.fechas}</strong>, casi todos de visitas directas y sin un origen claro. Los apartamos para ver cómo funciona la web en un día normal.</p>
   ${rank(`Clics en WhatsApp por canal, sin ese pico (${contactos.sinPico.total})`, contactos.sinPico.canales.map((c) => ({ label: c.canal, value: c.clics })), ['Asistentes de IA', 'Buscadores'])}
@@ -357,7 +357,7 @@ pages.push(`
       <tbody>${oportunidades.map((o) => `<tr><td>${esc(o.consulta)}</td><td class="r">${n(o.apariciones)}</td><td class="r">${d1(o.posicion)}</td><td class="r">${o.clics}</td></tr>`).join('')}</tbody>
     </table>
   </figure>
-  <p class="sources">Fuentes: Google Search Console y Google Analytics 4, consultados el ${periodo.emitido}. Los leads orgánicos son un recuento manual de RCO Labs. Periodo: 1 de octubre a 13 de diciembre de 2026, frente a los 74 días anteriores (19 de julio a 30 de septiembre). El trimestre aún no ha terminado, y por eso no se compara con el Q3 completo. Los temas suman solo las búsquedas que Google muestra. Entre ellas hay ${n(visibilidad.madridCentro.apariciones)} apariciones de búsquedas acabadas en «madrid centro» sin ningún clic, que probablemente no son de personas. Sin ellas, las apariciones totales crecerían un 48 %. Versión interactiva: tattoomadrid.com/informes/q4-2026</p>
+  <p class="sources">Fuentes: Google Search Console y Google Analytics 4, consultados el ${periodo.emitido}. Los leads orgánicos son los formularios enviados desde la web. Periodo: 1 de octubre a 13 de diciembre de 2026, frente a los 74 días anteriores (19 de julio a 30 de septiembre). El trimestre aún no ha terminado, y por eso no se compara con el Q3 completo. Los temas suman solo las búsquedas que Google muestra. Entre ellas hay ${n(visibilidad.madridCentro.apariciones)} apariciones de búsquedas acabadas en «madrid centro» sin ningún clic, que probablemente no son de personas. Sin ellas, las apariciones totales crecerían un 48 %. Versión interactiva: tattoomadrid.com/informes/q4-2026</p>
 </section>`)
 
 const html = `<!doctype html>

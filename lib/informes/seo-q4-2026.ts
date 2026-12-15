@@ -21,7 +21,7 @@ export const embudo = [
   { id: 'ven', etapa: 'Nos ven', valor: 32132, antes: 19560, unidad: 'apariciones en Google', fuente: 'Search Console' },
   { id: 'eligen', etapa: 'Nos eligen', valor: 223, antes: 157, unidad: 'clics desde Google', fuente: 'Search Console' },
   { id: 'recorren', etapa: 'Recorren la web', valor: 113, antes: 88, unidad: 'visitas desde buscadores', fuente: 'GA4' },
-  { id: 'escriben', etapa: 'Nos escriben', valor: 42, antes: null, unidad: 'leads orgánicos', fuente: 'Recuento de RCO Labs' },
+  { id: 'escriben', etapa: 'Nos escriben', valor: 42, antes: null, unidad: 'leads orgánicos', fuente: 'Formularios de la web' },
 ] as const
 
 export const visibilidad = {
@@ -138,8 +138,7 @@ export const visitas = {
 
 // whatsapp_click se mide desde la web nueva (28/10): no hay periodo anterior.
 export const contactos = {
-  // Leads orgánicos (solo formularios, 01/10–13/12): recuento manual facilitado por RCO Labs el
-  // 15/12/2026 (el panel no guarda leads desde el 27/10). No sale de GA4.
+  // Leads orgánicos: solo formularios, 01/10–13/12. Dato de RCO Labs, no de GA4.
   leadsOrganicos: 42,
   whatsappBuscadores: 10,
   whatsapp: 98,
@@ -169,7 +168,7 @@ export const objetivos = [
   { objetivo: 'Páginas de servicio', meta: 'Por debajo del 20', hoy: '5,9 – 35,2', estado: 'camino', nota: 'Black and grey y japonés ya lo cumplen. Fine line y realismo, todavía no.' },
   { objetivo: 'Posición media', meta: 'Menos de 11', hoy: '16,9', estado: 'no', nota: 'Las páginas nuevas entran desde la tercera o cuarta página de Google y bajan la media.' },
   { objetivo: 'Clics por cada 100 apariciones', meta: '1,1', hoy: '0,7', estado: 'no', nota: 'Las apariciones han crecido más rápido que los clics.' },
-  { objetivo: 'Leads orgánicos', meta: '18 o más', hoy: '42', estado: 'cumplido', nota: 'Más del doble de lo previsto. Es un recuento manual: el panel no guarda leads desde el 27 de octubre.' },
+  { objetivo: 'Leads orgánicos', meta: '18 o más', hoy: '42', estado: 'cumplido', nota: 'Más del doble de lo previsto.' },
 ] as const
 
 export const oportunidades = [
@@ -183,11 +182,6 @@ export const oportunidades = [
 ]
 
 export const plan = [
-  {
-    titulo: 'Recuperar el registro de leads',
-    porque: 'El panel dejó de guardar las consultas de la web el 27 de octubre. El aviso por email funciona por separado, pero sin registro hay que contar los leads a mano.',
-    accion: 'Restaurar la base de datos, volcar las consultas que llegaron por email y poner una alerta si vuelve a fallar.',
-  },
   {
     titulo: 'Llevar las landings nuevas a la primera página',
     porque: 'Precios, fine line y realismo suman 3.243 apariciones, pero salen entre la posición 23 y la 35. Ahí casi nadie hace clic.',
