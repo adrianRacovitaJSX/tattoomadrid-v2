@@ -7,7 +7,7 @@
  */
 
 export type StyleSlug = 'realismo' | 'black-and-grey' | 'fine-line' | 'japones';
-export type ArtistSlug = 'gamboa' | 'mauri' | 'grietaz';
+export type ArtistSlug = 'gamboa' | 'mauri';
 
 export type Piece = {
   id: string;

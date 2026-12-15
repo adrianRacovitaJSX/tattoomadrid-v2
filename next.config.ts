@@ -69,6 +69,12 @@ const nextConfig: NextConfig = {
         destination: "/reservar",
         permanent: true,
       },
+      // Ya no forma parte del equipo.
+      {
+        source: "/artistas/grietaz",
+        destination: "/artistas",
+        permanent: true,
+      },
       {
         source: "/artistas-tatuadores/:path*",
         destination: "/artistas",

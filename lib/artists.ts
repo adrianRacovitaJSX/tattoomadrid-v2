@@ -36,13 +36,6 @@ export const ARTISTS: Artist[] = [
     bio: [],
     styles: [],
   },
-  {
-    slug: 'grietaz',
-    name: 'Grietaz',
-    tagline: 'Portfolio en preparación.',
-    bio: [],
-    styles: [],
-  },
 ];
 
 export function getArtist(slug: string) {
